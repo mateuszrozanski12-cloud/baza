@@ -5,7 +5,7 @@ Telefon ma u siebie tylko najpopularniejsze produkty (repo rozkfit, baza.py), a 
   k/<numer>.json          skan: 5000 plików, numer = 4 cyfry kodu przed ostatnią, podzielone przez 2
   s/<kraj>/<numer>.json   szukanie: {"p": {początek słowa: {"m": 0/1, "p": [produkty]}}}, numer = fnv(początek) % n
   meta.json               data i liczba plików
-Produkt: [nazwa, kcal, białko, tłuszcz, węgle, porcja_g, nutri, kod], tak samo jak w baza.py.
+Produkt: [nazwa, kcal, białko, tłuszcz, węgle, porcja_g, nutri, kod, [błonnik, cukry, sód]?], tak samo jak w baza.py.
 Użycie: python3 pelna.py plik.csv.gz folder [folder z baza.py]
 """
 import collections, datetime, heapq, json, os, re, sys
@@ -83,7 +83,7 @@ def main():
         portion = baza.num(g('serving_quantity'))
         portion = baza.r1(portion) if portion and 1 <= portion <= 1500 else 0
         nr = len(teksty)
-        teksty.append(J([name, *v, portion, ns if ns in ('a', 'b', 'c', 'd', 'e') else '', code]))
+        teksty.append(J([name, *v, portion, ns if ns in ('a', 'b', 'c', 'd', 'e') else '', code, *baza.etykieta(g)]))
         nazwy.append(name)
         kcal.append(v[0])
         wk[plik_kodu(code)].append(nr)
