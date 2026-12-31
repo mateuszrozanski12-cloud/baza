@@ -57,7 +57,7 @@ def main():
     kraj = {k: [] for k in baza.K}              # (miejsce w rankingu, numer produktu)
     wk = [[] for _ in range(KODY)]
     J = json.JSONEncoder(ensure_ascii=False, separators=(',', ':')).encode
-    byly = set()
+    byly, swiat = set(), 0
     for i, g in enumerate(baza.rows(src)):
         if i % 500000 == 0:
             print(i, len(teksty), flush=True)
@@ -69,17 +69,15 @@ def main():
         dop = kk if kk and kk not in ks else None
         if dop:
             ks.add(dop)
-        if not ks:
-            continue
         v, err = baza.values(g)
         if not v and err == 'brak wartości' and code in ai:
             v = tuple(ai[code])
         name = baza.clean(g('product_name') or g('generic_name'), g('brands')) if v else None
         if not name:
             continue
-        ks = [k for k in ks if baza.name_for(name, k)]
-        if not ks:
+        if ks and not (ks := [k for k in ks if baza.name_for(name, k)]):
             continue
+        swiat += not ks   # produkt spoza naszych krajów: znajdzie go tylko skaner
         byly.add(code)
         ns = g('nutriscore_grade').lower()
         portion = baza.num(g('serving_quantity'))
@@ -109,7 +107,7 @@ def main():
     dzis = datetime.date.today().isoformat()
     meta = {'v': dzis, 'src': 'Open Food Facts, ODbL', 'kody': KODY, 's': {}}
     rap = [f'# Pełna baza Rozanfit ({dzis})', '', 'Dane: [Open Food Facts](https://world.openfoodfacts.org), licencja [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).', '',
-           f'Produktów, które znajdzie skaner: **{len(teksty)}**', '', '| Kraj | Wszystkie produkty | Szukanie po nazwie |', '|---|---|---|']
+           f'Produktów, które znajdzie skaner: **{len(teksty)}**, w tym spoza naszych krajów (np. z USA): {swiat}', '', '| Kraj | Wszystkie produkty | Szukanie po nazwie |', '|---|---|---|']
     for k, l in kraj.items():
         ile = len(l)
         if ile <= baza.MAX:   # cały kraj mieści się w telefonie
