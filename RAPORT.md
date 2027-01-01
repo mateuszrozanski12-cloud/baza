@@ -1,25 +1,25 @@
-# Pełna baza Rozanfit (2026-12-31)
+# Pełna baza Rozanfit (2027-01-01)
 
 Dane: [Open Food Facts](https://world.openfoodfacts.org), licencja [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 
-Produktów, które znajdzie skaner: **2183170**
+Produktów, które znajdzie skaner: **3342588**, w tym spoza naszych krajów (np. z USA): 1132785
 
 | Kraj | Wszystkie produkty | Szukanie po nazwie |
 |---|---|---|
 | PL | 37261 | w telefonie |
-| DE | 347827 | 246390 ponad to, co w telefonie |
-| GB | 199383 | 108194 ponad to, co w telefonie |
-| FR | 888063 | 651522 ponad to, co w telefonie |
-| NL | 101707 | 18446 ponad to, co w telefonie |
+| DE | 352530 | 250560 ponad to, co w telefonie |
+| GB | 204712 | 112878 ponad to, co w telefonie |
+| FR | 894768 | 656658 ponad to, co w telefonie |
+| NL | 103223 | 19814 ponad to, co w telefonie |
 | HR | 7981 | w telefonie |
 | RS | 5593 | w telefonie |
-| ES | 267957 | 146515 ponad to, co w telefonie |
-| IT | 259038 | 149539 ponad to, co w telefonie |
+| ES | 273092 | 150289 ponad to, co w telefonie |
+| IT | 263247 | 152880 ponad to, co w telefonie |
 | PT | 26801 | w telefonie |
-| BE | 105241 | 21912 ponad to, co w telefonie |
+| BE | 107326 | 23759 ponad to, co w telefonie |
 | LU | 9430 | w telefonie |
 | IE | 60176 | w telefonie |
-| CH | 109481 | 24199 ponad to, co w telefonie |
+| CH | 111354 | 25816 ponad to, co w telefonie |
 | AT | 33797 | w telefonie |
 | SE | 36425 | w telefonie |
 | NO | 24816 | w telefonie |
@@ -46,4 +46,4 @@ Produktów, które znajdzie skaner: **2183170**
 | CY | 2403 | w telefonie |
 | MT | 1937 | w telefonie |
 
-Rozmiar: 549 MB.
+Rozmiar: 745 MB.
